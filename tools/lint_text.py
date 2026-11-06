@@ -6,7 +6,7 @@ lint_text: checks every slide for the things the deck owner has had to fix by ha
 
 ERRORS (must fix): em dash, en dash used as punctuation, double hyphen, emoji, exclamation mark,
                    dots or bullets used to separate items in a line ("A · B · C").
-WARNINGS (review): AI-sounding words and constructions, arrogant phrasing, long titles, text below 9 pt.
+WARNINGS (review): AI-sounding words and constructions, arrogant phrasing, UK spellings, long titles, text below 9 pt.
 Exit code 1 when any error is found.
 """
 import re, sys, html as htmlmod
@@ -28,6 +28,8 @@ WARN = [
      r"not only .{1,40}? but also|moreover|furthermore|in conclusion|needless to say)\b", 'AI-sounding construction'),
     (r'\b(genuinely|honestly|truly|really|very)\b', 'filler intensifier'),
     (r'\b(one-off project|only we|nobody else|unmatched|unrivalled|unparalleled|guarantee[ds]?)\b', 'arrogant or absolute claim'),
+    (r'\b(catalogu\w*|modelling|labour\w*|centres?|favour\w*|colour\w*|behaviour\w*|organis\w*|optimis\w*|prioritis\w*|analys(e|ed|ing)|programme\w*)\b',
+     'UK spelling: use US spelling (catalog, modeling, labor, center, favor, organize, program)'),
 ]
 STATS = (r'\b\d{1,3}(\.\d+)?\s?%|\b\d+x\b', 'statistic or percentage (allowed only with a cited source and the user\'s OK)')
 

@@ -42,9 +42,10 @@ The user is a Myridius leader who sells Evoq to enterprise clients. The user als
 - Search before stating anything about the present-day world: competitor products and their real capabilities, market shifts, adoption data, standards, the client's stated goals and announcements. Use primary sources (vendor docs, analyst and survey publishers, investor material, regulators).
 - Go deep enough to be current. Do not present an approach the market has moved past (for example, hand-written "traditional rewrite" as a modernization option).
 - Verify the client's own names: business units, org names and acronyms (Fiserv "FS" is Financial Solutions, not Financial Services). When the user's draft has an org name wrong, correct it with a one-line reason.
-- **Sources on the slide are hyperlinks.** Every cited source appears on the slide as a small source line in which each label is a working link to the source page (`sources_line()` / `link()` in mkit). The label is the source name only, no dates: "Gartner predictions", "Gartner customer survey", "Fiserv Investor Day", "Fiserv second-quarter results"; the link carries the detail. When a slide cites several sources, number the claims with superscripts (¹ ² ³) that match the source line. Put the full source list in the reply as well.
+- **Client proposals and RFI responses: no source lines on executive slides.** No footnotes, superscripts or source lines; write researched facts in plain English and give the sources in the reply. Never cite the client's own answers back to them ("Sources: Janney's answers to respondents"). The user flagged every remaining source line in the Janney deck with "Source listing?".
+- **Offering, market and client discussion decks: sources on the slide are hyperlinks.** Every cited source appears on the slide as a small source line in which each label is a working link to the source page (`sources_line()` / `link()` in mkit). The label is the source name only, no dates: "Gartner predictions", "Gartner customer survey", "Fiserv Investor Day", "Fiserv second-quarter results"; the link carries the detail. When a slide cites several sources, number the claims with superscripts (¹ ² ³) that match the source line. Put the full source list in the reply as well.
 - Points that are not public (the executive's scope, internal initiatives, priorities we heard) are marked on the slide with an asterisk and "our understanding, to validate with you".
-- Statistics: in client proposals, default to point-of-view statements, not percentages, unless the user specifically wants statistics on a slide. In offering, market and client discussion decks, third-party statistics are fine when sourced on the slide. Ask if unsure. Never put numbers about the client's own situation (attrition, savings targets) on a slide unless asked. Check each figure against the publisher's own release. A stat band with large Pulse numbers on a dark strip works well.
+- Statistics: in client proposals, default to point-of-view statements, not percentages, unless the user specifically wants statistics on a slide. In offering, market and client discussion decks, third-party statistics are fine when sourced on the slide. Ask if unsure. Never put numbers about the client's own situation (attrition, savings targets) on a slide unless asked. Check each figure against the publisher's own release. A stat band with large Pulse numbers on a dark strip works well in offering and market decks; in a point-of-view table, keep the claim in words and drop big stat columns.
 - Enrich with specifics the reader recognises: named tools and platforms, standards, the client's systems, epics and stories, real screens. Richness comes from specifics, not from more words.
 
 ### Step 2. Storyline before visuals
@@ -56,7 +57,15 @@ Design each slide's visual from its message (section 6), then build it in HTML w
 ### Step 4. QA
 Run the linter and render every slide of the exported PPTX (not only the HTML preview: an arrow hidden behind a shape once looked fine in HTML and was invisible in PowerPoint). Look at every image. Fix and re-render until the checklist in section 9 passes. LibreOffice renders show only the final state of animated slides; describe the animation order in the reply so the user can check it in PowerPoint.
 
-### Step 5. Deliver
+### Step 5. Validate against this skill
+The QA in step 4 checks the render. This step checks the deck against this skill, so that rules that slipped through during a long build are caught before the user sees them. Do it for every deck, and for any Word document or other file built alongside it.
+1. Re-read sections 3 to 6 and the checklist in section 9.
+2. Go through every slide in order and test it against them: the title (section 4, including the title lessons), the writing (section 5, including "AI habits" and "How the team writes"), the story and threading (section 3) and the design (section 6).
+3. Check consistency across the deck and every companion file (the Word response, appendices, the previous version): the same number, name and claim everywhere (for example offices, headcount, client counts); each client either masked or named throughout, never both; every lead-in that states a count ("Four things set us apart") matches the items under it; product, offering and program names spelled the same way; shift or theme names complete and identical everywhere.
+4. Check the submission state of anything going to a client: no placeholders, "to be confirmed" tags, reviewer notes, comments or sentences that stop mid-way; US spelling throughout.
+5. Fix what you find, re-render what you changed, and tell the user in a few lines what the validation changed and what you could not resolve.
+
+### Step 6. Deliver
 - Save the PPTX into the user's project folder with a version suffix (`Client_Topic_v3.pptx`), one new version per round of feedback. Never overwrite a file the user has edited.
 - The user may rename a version to share it with colleagues (for example `Myridius_DSE_Evoq_AEO.pptx`). Before every new round, list the folder and work from the newest file, renamed or not.
 - "Update in the same version" means overwrite that file, but first check whether the user has changed it since your last save (size or date): if so, patch their copy with `insert_slides.py` or python-pptx instead of rebuilding.
@@ -130,7 +139,9 @@ Lessons from building it: explain the concept before the product, then reuse the
 - **No duplication** across slides or within a slide. If two sections say the same thing, merge them.
 - **Each slide earns its place.** If a slide re-explains what the previous one said, cut or merge it.
 - **Anticipate the reader's practical question.** Example: "How do the accelerators get into the client's AWS? Do we rebuild them or bring them?" Answer it on the slide (installed, not rebuilt).
-- **Depth goes to the end**, behind a divider (appendix, or a "Use Cases - Deep Dive" section), linked from the slide that introduces it.
+- **Depth goes to the end**, behind a divider (appendix, or a "Use Cases - Deep Dive" section), linked from the slide that introduces it ("Click here to view Azure blueprint"), with a link back. Keep these links when a restructure moves slides.
+- **Names stay complete and consistent.** A shift or theme name must make sense on its own ("Outcome-led products" was judged incomplete and became "From projects to products"). A masked client keeps one descriptor everywhere ("Tier-1 US bank", never also "Top-five US bank"), and proof points come from different clients rather than three from the same bank.
+- **Use the client's own terms.** Write the client's name for its program and concepts exactly ("product delivery model", "OPEX run-state"), not a coined variant. When a finance or technical term could be read differently, use it the way the client does and explain it in plain words.
 - **Offer a non-controversial alternative** when a slide scores or judges options (for example scored comparison vs "what the client would need to add").
 
 ### Positioning rules for client discussion decks
@@ -157,11 +168,35 @@ The header elements sit at fixed template positions (`header()` in mkit). Only t
 - **Title**: the message of the slide, written for a CXO. One line (about 65 characters at 28pt bold; the user's titles run 63 to 66). Sentence case. Two lines only when the user asks.
 - **Teal accent: use it generously.** Highlight the phrase that carries the message on most titles (for example "...moving customer service **from answering to resolving**"); the user removes what is not wanted. Do not ration it to one or two slides.
 - **Eyebrow: only when it orients the reader.** 1 to 3 words, caps, teal. Keep it for chapter markers the audience needs: OUR POV on point-of-view slides, the theme and code on deep dives ("EQUIP THE FRONT LINE (A1)"), "CLIENT STORIES (1/2)", the client's org name on the bridge slide ("Illustrative example | FINANCIAL SOLUTIONS OPERATIONS"), DEMO, APPENDIX topics. Drop it on slides where it only repeats the title. `header(None, title, ...)` leaves it out.
+- **Section labels and dividers.** Divider titles are in Title Case and can be descriptive: "Our Point of View", "Our Approach – Deep Dive", "How We Deliver", "Why Myridius" (an en dash is fine in a divider). Eyebrows drop "(Option n/3)" and "1/2" once a choice is made. Deep dives in a deck built on shifts or themes use the shift in the eyebrow: "SHIFT A | FROM PROJECTS TO PRODUCTS". Plain consulting words for section labels: "Competition", "What it means for Janney", "Insights", "Proof points", "Transition focus", "Our methodology", "What worked / What it left behind / What stays", "AI + human pods".
 - **Subtitle: only when it adds context the title needs.** One line, for example the scope of a claim or the supporting proof, or the definition of a new term ("An engineering harness is the context, standards, process and controls a team puts around its AI coding agents"). When the title is descriptive, the subtitle carries the message ("When AI writes the code, the method decides the outcome"). Never write a subtitle just to fill the slot. The user deletes subtitles that only explain mechanics the visual already shows (they removed them from the five-modules and archetypes slides), so leave those out.
 
 Titles the user accepted: "Agentic AI is moving customer service from answering to resolving"; "Resolution is decided behind the AI front door"; "Fiserv is already moving on all three shifts"; "Your customer service operations are where the shifts land first"; "Myridius adds the layers that turn AI answers into resolution"; "What we can do for your customer service operations"; "Where to focus first, and how we could start"; "Disputes close on time when AI does the legwork"; "Build the harness once and run every migration after GRATS on it"; "AI-generated code earns trust through guardrails, evals and people"; "Adoption is racing ahead of assurance"; "AI coding agents need an engineering harness to work at scale"; "Every layer of the harness is built into Evoq AEO"; "The Evoq AEO harness runs engineering end to end in five modules"; "The same harness assembles differently for each archetype"; "The club management system would draw on three archetypes".
 
 When fixing wording elsewhere, leave accepted titles alone: the user reverted "Five modules cover the full engineering lifecycle" and "The same harness adapts its steps to each archetype" to the originals above.
+
+### Title lessons from the Janney GCP RFI (Oct 2026)
+The user and the reviewing team found that several titles in the delivered deck read as AI-written or generic, and rewrote them before submission. Learn from the pattern, not only the examples:
+- **The client is the subject, and the title says what changes for them.** "Janney's business runs on advisor relationships" became "Janney grows through its advisors, and handoffs cost them time".
+- **A specific, checkable point, with a number or a named mechanism when you have one.** "Evoq, our AI execution system, runs inside Janney's environment" became "Evoq brings 50+ ready accelerators into Janney's own tenant"; "Our approach will drive accelerated business value for Janney" became "Janney tracks growth, pricing and efficiency on one scorecard".
+- **No vague value verbs or self-praise.** Avoid "drive accelerated business value", "transform the way Janney operates", "brings to the table", "align to where the industry is heading", "the right partner for this move". "Why Myridius is the right partner for this move" became "We already run the model Janney is moving to".
+- **A label is not a title.** "Our transition approach" became "Nothing cuts over until Janney's readiness gate is passed". Keep labels for eyebrows and section tags.
+- **Use the client's term, not a coined one.** "Four shifts take Janney to a running product model by 2028" became "Four shifts enable a product delivery model for Janney by 2028".
+- **When the subtitle carries the real point, fold it into the title and drop the subtitle.** "Four shifts to drive value across the product delivery model" with the subtitle "Each shift ties to what Janney has set out to achieve, under one North Star" became "Four shifts, each tied to a Janney priority, lead to one North Star".
+- **No catchy slogans.** "Noun that verb" lines read as AI-written: "Capacity that scales, then runs" became "Persistent delivery capacity" (earlier: "Playbooks that stick" became "Reusable playbooks").
+
+More pairs (delivered, then submitted):
+- "Talent, wealth transfer and AI are reshaping the wealth market" became "Five market forces push wealth firms to organize around products".
+- "Janney's six capability lanes align to where the industry is heading" became "Janney's six lanes match the market shifts and depend on each other".
+- "Product-led model to transform the way Janney operates" became "One team per outcome keeps the expertise and drops the handoffs".
+- "The operating model we see for Janney by 2028" became "Persistent teams run on shared foundations, with Janney in charge".
+- "Our teams work inside Janney's controls from day one" became "Janney's controls apply from day one, to people, data, code and AI".
+- "AI executes at every gate; Janney's teams orchestrate and steer" became "With AI at every gate, each release makes the next one faster".
+- "With AI, people and agents now work in tandem" became "Agents take the routine work, so smaller pods deliver more".
+- "What Myridius brings to the table, beyond capacity" became "Janney can change AI models without changing how teams work".
+- "Each business outcome pulls the six lanes into one team" became "Each outcome gets one product team drawing on all six lanes".
+
+Note the shift from the user's own V5 edits (23 Oct), where plainer titles such as "Our transition approach" replaced descriptive ones: the submitted deck went further, to specific claims about the client. Write titles that way, and keep plain consulting wording for labels, eyebrows and dividers.
 
 Titles the user rejected, and why:
 - "The AI is the same in every option, the harness around it is not": childish, not CXO messaging.
@@ -173,21 +208,44 @@ Titles the user rejected, and why:
 
 ## 5. Writing rules
 
-**Never use em dashes.** Not in titles, body, labels, notes or replies. Rewrite with a semicolon, comma, colon or two sentences. The user has removed hundreds by hand. Also no en dash used as a dash, no double hyphens. The linter checks this. If a semicolon or colon does not make sense in a sentence, make sure it is grammatically correct and uses business language.
+**Never use em dashes.** Not in titles, body, labels, notes or replies. Rewrite with a semicolon, comma, colon or two sentences. The user has removed hundreds by hand. Also no en dash used as a dash, no double hyphens (the one exception: an en dash in a divider title, such as "Our Approach – Deep Dive"). The linter checks this. If a semicolon or colon does not make sense in a sentence, make sure it is grammatically correct and uses business language.
 
 **No dot or bullet separators inside text.** Never join items with a middle dot or bullet ("Advise · Build · Run", "Fast · Governed"); the user calls it AI slop. Use separate items with icons and thin divider lines (`band_items()`), or the user's own " | " style in eyebrows. The linter checks this.
 
 **Write like a person, not a model.** The user reads these patterns as AI writing and rejects them:
 - Cute metaphors and personification in explanations: "the rest stay home", "remembers it all", "telemetry feeds the same return lane", "always on, never a stage". Short descriptive taglines under a component name are fine ("brings the work in, as it is", "records every hop"; the user kept these).
 - Long lines built as clause; clause with an abstract second half, and stacked participles: "Inside the harness, the I2D engine deploys only the components each piece of work needs; the rest stay home"; "our detailed instructions, best practices and coding conventions, plus your own, loaded once and applied on every run".
-- Repeated "every step, every change, every run" cadence and lists of three by habit.
+- Repeated "every step, every change, every run" cadence, and lists forced into threes. The number of items follows the content: two, four or five are as normal as three, and a deck where every list has three items looks generated. Never pad or trim a list to reach three; if unsure how many points the content needs, ask the user.
 Write what a consultant would say out loud: a subject, a verb, a concrete point ("The I2D engine picks the components each piece of work needs, so a small fix does not go through every step"). The user's own rewrite of the conventions line shows the tone: "Your coding conventions added at the start of the project combined with the industry best practices". Lead with the client's own standards and describe ours as industry best practices rather than branding everything as Myridius.
 When asked to remove AI language across a deck, change only the sentences with these patterns. Keep accepted titles and keep component and step labels that come from the source material (the user reverted "Blueprint", "Build ×n", "Safety-net tests" and "Ready" after they were renamed). Expect the user to adopt rewrites selectively.
+
+**AI habits the reviewing team removed (Janney GCP RFI, Oct 2026).** These apply to slide text, notes and any prose written alongside the deck (Word responses, executive summaries). Fix them while writing, and look for them again in the validation step:
+- **Slide points turned into prose as a run of short, same-shaped sentences.** "Every client outcome crosses several of these functions, and each handoff adds time. That shapes what the modernization has to deliver. Advisors choose firms partly on the platform… And trusted data and controls let Janney move faster…" Write one or two connected sentences instead: "Every client outcome crosses several functions, and each handoff costs time, so modernization should remove handoffs: advisors get more time with clients, clients get one consistent experience, and Janney moves faster on trusted data and controls." Drop filler links such as "That shapes what…" and sentences that open with "And".
+- **Endings built on a neat contrast or a saying.** "keep those strengths and close the gaps", "how they are delivered will decide the result", "measured on outcomes rather than headcount", "remove handoffs instead of speeding up each one". End on the fact.
+- **Sentences that pack in the client's lists.** Playing four to six RFI items back in one sentence ("planned, funded, delivered and operated… durable roadmaps, persistent delivery capacity, governed architecture and data standards, and measurable outcomes") reads machine-made. Pick the items that matter for the point, or split the sentence.
+- **Casual words and flourishes.** "anyway" ("Janney is moving off premises anyway"), "well enough", "every day" ("We deliver for regulated financial institutions every day"). Say it plainly: "We have delivered for regulated financial institutions for many years".
+- **Reassurance with nothing behind it.** "We have seen this model work at the banks we support", "the playbooks behind this section are ones we have used". Give the proof (a client, a number) or cut the line.
+- **Wording that judges the client.** "Because Janney is early in this transition" became "As Janney begins this transition".
+- **Smooth wording that blurs who does what.** State roles plainly: "Janney's business owner, product owner, architects and risk reviewers set priorities and accept the work; our pod leads and engineers deliver it."
+
+**How the team writes (house style; follow it).**
+- Business and industry vocabulary is fine and expected: "leverage", "utilize", "streamline", "AI-led", "agentic", "AI-native". Follow how the industry talks now: "AI-powered" is dated; "AI-led" and "agentic" are current. Do not swap these words out to sound less like AI; the habits above are what make text read as AI-written.
+- Address the client directly in body text where it reads naturally: "your teams" rather than "Janney's people".
+- A bullet with a bold lead-in continues with a capital letter after the colon ("**Fewer advisors, more demand:** The industry could be…").
+- Compact over complete. Under a page or slide limit, compress: shorter sentences and note-style lists ("Day-90 milestones: …") are fine.
+- Credentials sections ("Why Myridius", company overview) follow the team's style: direct and proof-led, naming people, memberships and client results. Keep that style; do not rewrite it into neutral prose.
+- Point-of-view statements open directly ("We believe a product operating model is the right foundation.") without a setup sentence on how most firms work, unless that sentence carries a fact the reader needs.
+- US spelling always: catalog, modeling, labor, center, favorable, organize, program. Correct UK forms even when a teammate wrote them.
+- Positioning facts: the Manila (Philippines) delivery center is described as nearshore, because its teams work US business hours on night shifts; this is accepted industry usage.
+- Commitments such as steering frequency, in-person cadence and investment amounts are leadership decisions that vary by deal. Keep them as the user or team sets them; flag only inconsistencies between files.
+- For very large or strategic deals the team may add a letter from the CEO after the cover (and at the front of the Word response). Its wording comes from the CEO's office and varies by client: do not rewrite its voice, only check facts, product names (Evoq is "our AI execution system") and that every sentence is complete.
+- RFI response decks may use "MYRIDIUS | RESPONSE TO REQUEST FOR INFORMATION" on the cover and "Thank You" on the end slide.
+- In short labels, "&" and "+" are fine ("A business owner & a tech lead", "human + agents"); in running prose, write "and".
 
 No AI markers or slop: no hype words (unleash, robust, cutting-edge, game-changer, transformative, elevate, empower, synergy, best-in-class, world-class, next-gen), no "in today's fast-paced", no "it's not just X, it's Y", no "not only... but also", no moreover / furthermore / in conclusion, no filler intensifiers (genuinely, honestly, truly, really, very), no emojis, no exclamation marks, no rhetorical questions as titles.
 
 Style:
-- Short phrases, not paragraphs. A tile has a 2 to 4 word heading and one line beneath. Bullets stay under about 15 words and two lines. Groups of three are ideal; four or five at most.
+- Short phrases, not paragraphs. A tile has a 2 to 4 word heading and one line beneath. Bullets stay under about 15 words and two lines. The content decides how many items a group has; five or six at most on one slide.
 - Low text density. If a slide feels heavy, cut words; never shrink fonts below the floor (section 6).
 - Specific beats generic: "Payouts must match to the cent" beats "ensure accuracy".
 - No arrogance or absolutes ("only we", "guaranteed", "unmatched").
@@ -209,7 +267,7 @@ Style:
 ### Template and canvas
 - Always the Myridius 2026 template (from the "Myridius_Disney_GRATS Migration_Oct2026" pack). 16:9, 13.333 x 7.5 in. White content slides.
 - The template's content layout draws the Myridius logo (bottom left) and the page number (bottom right), plus the copyright line where the layout has one. Never draw your own logo, footer, brand mark or page number, and keep the bottom 0.75 in clear.
-- Cover: beige layout with the large M graphic. Section dividers ("Our point of view", "How Myridius can help", "Use Cases - Deep Dive", "Appendix"): dark layout with the teal M. End slide: beige "Learn more at myridius.com".
+- Cover: beige layout with the large M graphic. Section dividers ("Our Point of View", "How Myridius Can Help", "Our Approach – Deep Dive", "Appendix"; Title Case): dark layout with the teal M. End slide: beige "Learn more at myridius.com".
 
 ### Colour (only these)
 | Token | Hex | Use |
@@ -234,7 +292,7 @@ Light surfaces use Moss, Leaf or Slate text. Dark surfaces use White or Mint tex
 These are defaults that keep decks consistent, not a limit. The content decides what a slide needs: tables, timelines, maps, charts, screenshots, illustrations, quotes, org charts, or something new. Keep whatever you use inside the palette, typography and polish rules above.
 - Cards: white with a thin border (Moss at 16%) or very light fill; radius about 0.1 in. One dark card (Moss) marks the recommendation or the hero element.
 - Icons (the user corrected these by hand): line icons with round caps, glyph about 70 to 75% of its round tile, thin stroke of about 1/2 to 3/4 pt whatever the size, dark teal (Leaf) on mint tiles and Pulse on dark tiles. Tile size follows the need (40 to 76 px on the canvas is typical). Never small glyphs with thick strokes. mkit's `icon()`, `ico()` and `gicon()` default to this; pass `sw` only for a deliberate exception. Every list item and tile gets an icon. Use icons, not big letters or numbers, as the visual anchor of a tile.
-- Bands: a dark Leaf or Moss strip for a takeaway or a set of always-on items. Order inside a band is always icon, then label, then message (`banner()`), or icon, label, then separate items with their own icons and thin dividers (`band_items()`). Never put the icon between the label and the message.
+- Bands: a dark Leaf or Moss strip for a takeaway or a set of always-on items. The band carries the message only: no label such as "The common thread", "One plan" or "The point" (the user deleted them). Order inside a band is always icon, then label, then message (`banner()`), or icon, label, then separate items with their own icons and thin dividers (`band_items()`). Never put the icon between the label and the message.
 - **Lists are one text box with native bullets** (the user's rule, Oct 2026). Every set of bullets that belongs together is a single text box whose paragraphs carry real PowerPoint bullets, so the user can move, align and edit the list as one block. Never draw a separate dot shape per bullet or one text box per item; the user found those impossible to realign. The chosen style is a teal dot (Pulse on dark panels), Arial "●" at about 86% of the text size, with a hanging indent and a little space between items; sign-off and outcome lines use the Wingdings check in teal. Bold key phrases stay as bold runs inside the bullet text. mkit's `dot_list()` and `tick_list()` export this way automatically (section 8).
 - Fewer pills. Avoid status pills, tags and chips that make a slide busy. Theme references are a small badge plus text (`badge()`); "What it moves" is a ↑/↓ metric list (`metric_list()`); caselets end with a plain "Related: A1 Knowledge foundation, B1 Disputes" line. Mint chips are for named assets only (Code to Clarity, Eval suites).
 - Numbered steps and chevrons for sequences; connectors with arrowheads, always labelled (an unlabelled dotted line confused the user). Connectors sit in the foreground and must be visible in the exported PPTX; draw arrows inside a flex row or on an overlay SVG layer, never under a filled shape. When a whole group feeds a whole group, use one broad arrow, not several dotted lines that look like links to specific boxes, and never let a label sit on a line.
@@ -342,6 +400,8 @@ The user wants explanatory slides to look like product-company brochures (the re
 - When the user gives feedback on the spine, apply it across the whole deck, not just the slide named (for example, tool-agnostic wording everywhere once asked for one slide).
 - When the user edits a slide to show a preference (for example duplicating a slide and resizing its icons), read their edit from the file (sizes, stroke widths, colours), apply it deck-wide and record it in this skill. Example: the user merged one list's bullets into a single text box by hand to show they want lists editable as one block; the kit now does that for every list.
 - Do not invent missing case-study facts (outcomes, situations). Write only what the material supports and flag the gaps; the user confirmed this is right.
+- From option sets the user picks the simplest layout to read; drop the rest. Background explanations go in the reply, not in speaker notes, unless the user asks for notes (the user deleted the CAPEX/OPEX explainer and case-study source notes).
+- When teammates review a deck or document (for example Tushar, Vinayak and Ayushi on the Janney RFI), learn their voice and style edits and adopt them as above, but still correct grammar, spelling and consistency errors their edits introduce, and tell the user which ones.
 - When the user asks you to remember a preference, update this skill (propose the full updated SKILL.md) and the kit's `SKILL.md` copy; memory is not reliable across sessions.
 
 ---
@@ -420,7 +480,10 @@ Writing
 - [ ] Sources on slides are working links, labelled by name without dates, numbered when several.
 - [ ] No percentages in client proposals unless the user asked; any statistic has a linked source.
 - [ ] No arrogant, absolute or hype phrasing; product names spelled exactly; no unexplained regulatory or industry acronyms; client names in credentials masked unless confirmed.
-- [ ] Read every line aloud: no metaphors or cute phrasing in explanations, no habitual "clause; clause" sentences, no stacked lists of three; it sounds like a consultant wrote it.
+- [ ] Read every line aloud: no metaphors or cute phrasing in explanations, no habitual "clause; clause" sentences, no lists forced into threes; it sounds like a consultant wrote it.
+- [ ] None of the AI habits in section 5 (prose made of same-shaped short sentences, contrast or saying endings, packed client lists, casual flourishes, unsupported reassurance, wording that judges the client); the team's house style is kept (business vocabulary, "your teams", capital after a bold lead-in, compact credentials).
+- [ ] Titles follow the title lessons: the client as subject, a specific point, the client's own terms, no slogans or vague value verbs.
+- [ ] US spelling throughout; dividers in Title Case.
 - [ ] Comparisons are neutral; nothing implies the client is doing it wrong; opportunity slides are illustrative and conditional.
 
 Design
@@ -435,3 +498,9 @@ Design
 - [ ] No overflow, collisions or text touching edges; bottom 0.75 in clear for logo and footer.
 - [ ] Opened render of every slide looked at, not just the contact sheet.
 - [ ] Output is editable PPTX in the Myridius template, versioned, saved to the user's folder (or `_updated` beside a locked file).
+
+Validation (step 5)
+- [ ] Every slide checked against sections 3 to 6 of this skill, not only the render.
+- [ ] Numbers, names and claims match across the deck and every companion file; each client masked or named throughout; stated counts match their lists.
+- [ ] No placeholders, "to be confirmed" tags, notes or broken sentences left in a version going to the client.
+- [ ] The user was told what the validation changed.
