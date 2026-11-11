@@ -123,12 +123,12 @@ function roundedPoints(w, h, r) { // w,h,r in inches; r=[tl,tr,br,bl]
         if (!runs.length) continue;
         const single = it.lines <= 1;
         let x = it.x, w = it.w, y, h;
-        const opts = { margin: 0, isTextBox: true, fit: 'none', align: it.align };
+        const opts = { margin: 0, isTextBox: true, fit: 'resize', align: it.align };   // shape follows text: resize the box and the text reflows
         if (single) {
           const extra = w * 0.14 + 8;
           if (it.align === 'center') { x -= extra / 2; } else if (it.align === 'right') { x -= extra; }
           w += extra; h = it.lh; y = it.y + it.h / 2 - h / 2;
-          opts.valign = 'middle'; opts.wrap = false;
+          opts.valign = 'middle'; opts.wrap = true;   // wrap on so text moves with the box when resized
         } else {
           const extra = w * 0.04 + 4;
           if (it.align === 'center') x -= extra / 2; else if (it.align === 'right') x -= extra;
