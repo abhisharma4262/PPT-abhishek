@@ -10,3 +10,16 @@ examples/*.pptx
 ~$*
 .DS_Store
 Thumbs.db
+
+# private: stays on the owner's computer, never pushed (this repository is public)
+private/
+# the owner's own copy of the skill, with real client names; colleagues get the
+# masked copy in skills/myridius-slide-decks/SKILL.md (scripts/sync_plugin_skill.py)
+/SKILL.md
+# "Claude outputs" holds client decks and notes: nothing in it is shared unless listed here
+Claude outputs/*
+!Claude outputs/Myridius_Visual_Style_Catalogue_v1.pptx
+!Claude outputs/Myridius_IT_Services_Past_Present_Future_v1.pptx
+!Claude outputs/Myridius_Deck_Plugin_Setup_Guide.html
+!Claude outputs/Myridius_Deck_Plugin_Setup_Guide-1.html
+!Claude outputs/Myridius_Deck_Skill_Setup_Guide.html

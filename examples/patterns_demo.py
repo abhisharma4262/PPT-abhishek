@@ -32,7 +32,7 @@ def s_scatter():
     ], foot='Illustrative example')
     o.append(scatter_hub_card(chips, (820, 450), 'layers', 'Knowledge foundation', 'Ingested, approved, versioned, cited', card,
                               (712, [('minus', 'Outdated and duplicate copies retired')])))
-    o.append(sources_line(59, 900, [('Gartner predictions', 'https://www.gartner.com/en/newsroom'), ('Fiserv Investor Day', 'https://investors.fiserv.com')]))
+    o.append(sources_line(59, 900, [('Gartner predictions', 'https://www.gartner.com/en/newsroom'), ('Company Investor Day', 'https://www.example.com/investors')]))
     return '\n'.join(o)
 
 

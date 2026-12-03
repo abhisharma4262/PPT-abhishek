@@ -14,13 +14,20 @@ the plugin. The only differences are:
     their read-only copy
   * the reference decks are marked as not bundled
 
+  * client and colleague names are masked with the replacements in
+    private/client_names.txt (kept on your computer only, never pushed)
+
 Nothing else is changed. If a line this script looks for has been reworded, it
-stops (for the kit folder) or warns (for the rest) instead of guessing.
+stops (for the kit folder) or warns (for the rest) instead of guessing. If
+private/client_names.txt is missing, or a blocked name is still in the copy after
+masking, it stops and writes nothing.
 Standard library only.
 """
 import os
 import re
 import sys
+
+from check_private_names import blocked_pattern, find_hits, load_private_names
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "SKILL.md")
@@ -76,6 +83,12 @@ RULES = [
         False,
     ),
     (
+        "'record client names' rule (owner only)",
+        r"(?m)^- When you record a lesson that names a client.*\n",
+        "",
+        False,
+    ),
+    (
         "reference decks",
         r"- Reference decks in `_Claude`:",
         "- Reference decks (kept by the skill's owner and not bundled with this plugin; use them "
@@ -108,6 +121,23 @@ def main():
         for p in problems:
             print(p)
         print("Nothing written. Update the pattern in scripts/sync_plugin_skill.py to match the new wording.")
+        sys.exit(1)
+
+    # mask client and colleague names
+    loaded = load_private_names()
+    if loaded is None:
+        print("ERROR: private/client_names.txt not found, so client names cannot be masked. Nothing written.")
+        sys.exit(1)
+    blocked, pairs = loaded
+    for real, mock in pairs:
+        text = text.replace(real, mock)
+    pat = blocked_pattern(blocked)
+    hits = find_hits(text, pat) if pat else []
+    if hits:
+        print("ERROR: private names are still in the colleague copy after masking:")
+        for line_no, word in hits:
+            print(f"  line {line_no}: {word}")
+        print("Add a replacement for each to private/client_names.txt. Nothing written.")
         sys.exit(1)
 
     # banner right after the frontmatter

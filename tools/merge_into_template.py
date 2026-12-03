@@ -4,7 +4,7 @@ slide gets the real logo, copyright line, page number, cover and end slide.
 
   python3 merge_into_template.py content.pptx final.pptx \
       --template ../template/Myridius_Template_2026.pptx \
-      --kicker "Discussion with Disney" --title "Myridius|DCL GRATS Migration" --date "October 2026" \
+      --kicker "Discussion with <Client>" --title "Myridius|<Programme name>" --date "October 2026" \
       [--divider "Appendix@9"] [--no-cover] [--no-end]
 
 The template holds four sample slides in this order: cover, content, divider, end.

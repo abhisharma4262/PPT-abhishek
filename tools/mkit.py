@@ -111,8 +111,8 @@ def link(url, text):
 
 def sources_line(x, y, items, w=1800, prefix='Sources: '):
     """Source line with every source linked. items: [(label, url), ...]. Labels name the source only, no
-    dates ("Gartner predictions", "Fiserv Investor Day"); the link carries the detail. For several sources on
-    one slide, put superscripts on the claims and here: [('¹ Fiserv Investor Day', url), ...]."""
+    dates ("Gartner predictions", "Company Investor Day"); the link carries the detail. For several sources on
+    one slide, put superscripts on the claims and here: [('¹ Company Investor Day', url), ...]."""
     body = '; '.join(link(u, t) if u else t for t, u in items)
     return f'<div class="src" style="left:{x}px;top:{y}px;width:{w}px">{prefix}{body}</div>'
 

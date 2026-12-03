@@ -497,7 +497,7 @@ def s_kit():
         o.append(T(x + 26, y + 26, w - 52, f'{ico(ic, "lt", 56)}<div class="nh" style="font-size:23px;margin-top:18px">{name}</div>'
                                            f'<div style="font:400 19px/1.35 var(--f);color:var(--leaf);margin-top:8px">{where}</div>'))
         o.append(T(x + 26, y + h - 62, w - 52, f'<div style="display:flex;align-items:flex-start;gap:8px;font:400 18px/1.3 var(--f);color:var(--slate)">{icon("star", 22, TEAL)}<span>{verdict}</span></div>'))
-    o.append(T(59, 880, 1801, '<div style="font:400 18px/1.4 var(--f);color:var(--slate)">These live in tools/patterns.py and the Fiserv deck; the styles you pick from this catalogue join them.</div>'))
+    o.append(T(59, 880, 1801, '<div style="font:400 18px/1.4 var(--f);color:var(--slate)">These live in tools/patterns.py and past client decks; the styles you pick from this catalogue join them.</div>'))
     return '\n'.join(o)
 
 

@@ -23,5 +23,7 @@ Show logos only where a whole row can carry them; never mix logos and plain-text
 | replit.jpg | Replit | light (white tile) | Myridius intro deck |
 | evoq.png | Evoq wordmark | light | Evoq_2.pptx |
 | evoq_light.png | Evoq wordmark, white letters | dark | Evoq_2.pptx, recoloured |
+| copilot_mark.png | GitHub Copilot mark (glyph only) | light | cropped from github_copilot.png |
+| cursor_mark.png | Cursor mark (cube only) | light | cropped from cursor.jpg |
 
 No logo yet: Devin (Cognition), Sierra. Use plain text for these.

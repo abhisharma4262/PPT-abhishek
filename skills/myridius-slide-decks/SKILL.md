@@ -10,7 +10,7 @@ Use this skill whenever the user asks for slides, a deck, a proposal, a pitch, a
 
 Myridius is an IT services company that builds and runs agentic and AI-driven software for enterprise clients. Evoq is the brand of Myridius' AI accelerators, including Evoq AEO (Agentic Engineering Orchestrator) and Code to Clarity.
 
-The user is a Myridius leader who sells Evoq to enterprise clients. The user also works on client proposals that may not involve Evoq at all; build those decks in exactly the same way. Past examples: a client proposal (Disney DCL GRATS migration), an offering and point-of-view deck (Agent Assurance), a client discussion deck for a COO-type executive (Fiserv, "Agentic Customer Service Operations", Oct 2026), and an Evoq AEO harness deck for Disney Signature Experiences leadership (Oct 2026; final file "Myridius_DSE_Evoq_AEO.pptx" in the "Evoq_Claude slides" folder). The first two are in the reference folder (see Assets).
+The user is a Myridius leader who sells Evoq to enterprise clients. The user also works on client proposals that may not involve Evoq at all; build those decks in exactly the same way. Past examples: a client proposal (a travel client's platform migration), an offering and point-of-view deck (Agent Assurance), a client discussion deck for a COO-type executive (a fintech client, "Agentic Customer Service Operations", Oct 2026), and an Evoq AEO harness deck for a hospitality client's leadership (Oct 2026). The first two are in the reference folder (see Assets).
 
 **Everything in this skill that comes from past decks (story arcs, diagrams, components, titles) is a reference, not a template.** The message of each slide decides its visual, and the purpose, audience and content of each deck decide its structure. Claude, as the deck builder, makes those calls and is expected to design new structures, diagrams and components whenever they serve the message better.
 
@@ -33,7 +33,7 @@ The user is a Myridius leader who sells Evoq to enterprise clients. The user als
 
 ### Step 0. Understand the brief
 - Identify: deck type (client proposal, client discussion, offering/POV, internal), audience (CXO, IT leadership, procurement), the decision the deck must drive, length, must-have content, reference documents, whether research is wanted.
-- Read every reference document fully before writing (RFPs, solution strategies, walkthrough decks, screenshots, process notes, case studies). Use the client's own words and names (for example "Disney RA stack").
+- Read every reference document fully before writing (RFPs, solution strategies, walkthrough decks, screenshots, process notes, case studies). Use the client's own words and names (for example "<Client> RA stack").
 - The user dictates by voice. Fix likely transcription slips from context (for example "Go to Clarity" means "Code to Clarity", "Evo AEO" means "Evoq AEO") and mention any you were unsure of.
 - If something core is missing (audience, purpose, scope), ask once, in one round of questions. Otherwise make a sensible assumption, state it, and proceed.
 - When the user points to material "in the knowledge base" or "the HTML I gave you" and it is not in the session, look for it in their connected folders (Evoq material lives in their EVOQ offering folder, for example the AEO explainer "one machine, three assemblies" and the Agentic Engineering Playbook) and ask for folder access if needed. Do not redesign without it.
@@ -42,9 +42,9 @@ The user is a Myridius leader who sells Evoq to enterprise clients. The user als
 ### Step 1. Research (when asked, or when the deck makes claims about the market, competitors, the client or technology)
 - Search before stating anything about the present-day world: competitor products and their real capabilities, market shifts, adoption data, standards, the client's stated goals and announcements. Use primary sources (vendor docs, analyst and survey publishers, investor material, regulators).
 - Go deep enough to be current. Do not present an approach the market has moved past (for example, hand-written "traditional rewrite" as a modernization option).
-- Verify the client's own names: business units, org names and acronyms (Fiserv "FS" is Financial Solutions, not Financial Services). When the user's draft has an org name wrong, correct it with a one-line reason.
-- **Client proposals and RFI responses: no source lines on executive slides.** No footnotes, superscripts or source lines; write researched facts in plain English and give the sources in the reply. Never cite the client's own answers back to them ("Sources: Janney's answers to respondents"). The user flagged every remaining source line in the Janney deck with "Source listing?".
-- **Offering, market and client discussion decks: sources on the slide are hyperlinks.** Every cited source appears on the slide as a small source line in which each label is a working link to the source page (`sources_line()` / `link()` in mkit). The label is the source name only, no dates: "Gartner predictions", "Gartner customer survey", "Fiserv Investor Day", "Fiserv second-quarter results"; the link carries the detail. When a slide cites several sources, number the claims with superscripts (¹ ² ³) that match the source line. Put the full source list in the reply as well.
+- Verify the client's own names: business units, org names and acronyms (a client's "CS" was Card Services, not Customer Service). When the user's draft has an org name wrong, correct it with a one-line reason.
+- **Client proposals and RFI responses: no source lines on executive slides.** No footnotes, superscripts or source lines; write researched facts in plain English and give the sources in the reply. Never cite the client's own answers back to them ("Sources: <Client>'s answers to respondents"). The user flagged every remaining source line in the wealth management RFI deck with "Source listing?".
+- **Offering, market and client discussion decks: sources on the slide are hyperlinks.** Every cited source appears on the slide as a small source line in which each label is a working link to the source page (`sources_line()` / `link()` in mkit). The label is the source name only, no dates: "Gartner predictions", "Gartner customer survey", "<Client> Investor Day", "<Client> second-quarter results"; the link carries the detail. When a slide cites several sources, number the claims with superscripts (¹ ² ³) that match the source line. Put the full source list in the reply as well.
 - Points that are not public (the executive's scope, internal initiatives, priorities we heard) are marked on the slide with an asterisk and "our understanding, to validate with you".
 - Statistics: in client proposals, default to point-of-view statements, not percentages, unless the user specifically wants statistics on a slide. In offering, market and client discussion decks, third-party statistics are fine when sourced on the slide. Ask if unsure. Never put numbers about the client's own situation (attrition, savings targets) on a slide unless asked. Check each figure against the publisher's own release. A stat band with large Pulse numbers on a dark strip works well in offering and market decks; in a point-of-view table, keep the claim in words and drop big stat columns.
 - Enrich with specifics the reader recognises: named tools and platforms, standards, the client's systems, epics and stories, real screens. Richness comes from specifics, not from more words.
@@ -68,7 +68,7 @@ The QA in step 4 checks the render. This step checks the deck against this skill
 
 ### Step 6. Deliver
 - Save the PPTX into the user's project folder with a version suffix (`Client_Topic_v3.pptx`), one new version per round of feedback. Never overwrite a file the user has edited.
-- The user may rename a version to share it with colleagues (for example `Myridius_DSE_Evoq_AEO.pptx`). Before every new round, list the folder and work from the newest file, renamed or not.
+- The user may rename a version to share it with colleagues (for example `Myridius_Client_Evoq_AEO.pptx`). Before every new round, list the folder and work from the newest file, renamed or not.
 - "Update in the same version" means overwrite that file, but first check whether the user has changed it since your last save (size or date): if so, patch their copy with `insert_slides.py` or python-pptx instead of rebuilding.
 - If the file is open in PowerPoint (locked, the commit is rejected), save it beside the original as `<name>_updated.pptx`, also send it in the chat, and offer to replace the original once the user closes it. Do not wait idle for the lock.
 - Reply in a few lines: what changed, any judgement calls, anything the user must confirm (commercial or ownership claims, facts you could not verify, animation order), and a Sources list when research was used.
@@ -86,7 +86,7 @@ The structure comes from the deck's purpose, audience and content, not from a fi
 
 The arcs below are how past decks were structured. Borrow from them, combine them or ignore them.
 
-### Example: client proposal arc (Disney deck)
+### Example: client proposal arc (travel client deck)
 1. Cover: "Discussion with <Client>" / "Myridius <Programme name>" / month and year.
 2. Background and the bigger picture: current vs target state, how we see the opportunity, how it extends beyond the first project, and "What this presentation covers" (three or four numbered chapters).
 3. What it takes: the considerations that matter to the client (icon tiles), plus the three ways to do it.
@@ -103,15 +103,15 @@ The arcs below are how past decks were structured. Borrow from them, combine the
 ### Example: offering and POV arc (Agent Assurance deck)
 Market shift (where it is happening) → why tools alone fail → our credentials (client examples) → section divider "Our point of view" → urgency (sourced statistics) → the mandate (2x2) → old world vs new world (comparison table with mini-diagrams) → failure modes (hub diagram, then cards) → what it requires → our framework (dimensions) → platform partner and what Myridius brings → workflow loops → demos → appendix: maturity curve, engagement models, tool landscape → end.
 
-### Example: client discussion arc (Fiserv deck, first meeting with an SVP of operations; the version the user signed off)
+### Example: client discussion arc (fintech client deck, first meeting with an SVP of operations; the version the user signed off)
 The user adds the Myridius intro slides. The deck's anchor term is on the cover and used throughout: "Agentic Customer Service Operations". Three themes (A Equip the front line, B Automate behind the conversation, C Run it as a service) are introduced on the hook slide and every later slide reuses them.
-1. Cover: "Discussion with Fiserv" / "Agentic Customer|Service Operations" / month and year.
+1. Cover: "Discussion with <Client>" / "Agentic Customer|Service Operations" / month and year.
 2. OUR POV, the hook: "Agentic AI is moving customer service from answering to resolving". Three shifts as from/to lanes, one per theme; a market signals band with linked sources.
 3. OUR POV: "Resolution is decided behind the AI front door". Front-door strip, one broad arrow down, the conditions grouped under the three themes.
-4. OUR POV: "Fiserv is already moving on all three shifts". The client's stated goals on top, then per theme what they have said or started (numbered to linked sources) and what it will need next.
-5. Bridge slide, eyebrow "Illustrative example | FINANCIAL SOLUTIONS OPERATIONS": "Your customer service operations are where the shifts land first". The executive's area (scope, what is in motion, stated priority), marked "our understanding, to validate with you". This is the one slide that connects the anchor term to the client's org name.
+4. OUR POV: "<Client> is already moving on all three shifts". The client's stated goals on top, then per theme what they have said or started (numbered to linked sources) and what it will need next.
+5. Bridge slide, eyebrow "Illustrative example | CARD SERVICES OPERATIONS": "Your customer service operations are where the shifts land first". The executive's area (scope, what is in motion, stated priority), marked "our understanding, to validate with you". This is the one slide that connects the anchor term to the client's org name.
 6. Divider "How Myridius can help".
-7. Where we fit: "Myridius adds the layers that turn AI answers into resolution". Equation: platforms the client chooses + layers Myridius adds = "What Fiserv gets" as business outcomes (never labelled "Theme A/B/C").
+7. Where we fit: "Myridius adds the layers that turn AI answers into resolution". Equation: platforms the client chooses + layers Myridius adds = "What <Client> gets" as business outcomes (never labelled "Theme A/B/C").
 8. Services anchor (section 6): "What we can do for your customer service operations". Advise, Build, Run as rows across the three themes as columns, the proposition codes in the cells, a "Click here for use case deep dive" link to the deep-dive section, and a "Built on Myridius engineering" line.
 9. to 10. Client stories (caselet template), each with a "Related:" line naming the propositions it proves.
 11. How we engage: advise, build or run, each can start on its own; a band of how-we-work items.
@@ -120,9 +120,9 @@ The user adds the Myridius intro slides. The deck's anchor term is on the cover 
 14. End slide.
 The user moved the deep dives from the middle of the story to this end section: the main story stays short for the meeting, and the services anchor links into the depth.
 
-### Example: Evoq AEO harness arc (Disney Signature Experiences, Oct 2026; the version the user shared with colleagues)
+### Example: Evoq AEO harness arc (a hospitality client, Oct 2026; the version the user shared with colleagues)
 Generic Evoq AEO slides that work for any client, plus one opportunity slide in the appendix.
-1. Cover: "Discussion with Disney" / "Evoq AEO harness | Agentic engineering" / month and year.
+1. Cover: "Discussion with <Client>" / "Evoq AEO harness | Agentic engineering" / month and year.
 2. OUR POV, the concept: "AI coding agents need an engineering harness to work at scale". Concentric rings around the AI coding agent (Context, Conventions, Workflow, Checks, Record) and a table: Layer | The agent on its own | At scale, teams also need. No product names on this slide; a band at the bottom says Evoq AEO brings this engineering harness.
 3. THE EVOQ AEO HARNESS, the bridge: "Every layer of the harness is built into Evoq AEO". The same rings with an "Evoq AEO harness" badge, and the Evoq components for each layer.
 4. INSIDE THE EVOQ AEO HARNESS: "The Evoq AEO harness runs engineering end to end in five modules" (Ingestion, Context Engine, I2D engine, Trust and flexibility, Audit spine, with a conventions band on top). No subtitle.
@@ -133,7 +133,7 @@ Lessons from building it: explain the concept before the product, then reuse the
 
 ### Threading rules
 - **One thread from the hook to the end.** Open with a hook that introduces the deck's organising idea (themes, shifts, buckets), then double-click on it slide by slide. Every slide should visibly reuse the same terms: theme letters, column names, proposition codes. The user rejected a v1 where each slide was "a standalone story" with its own new terms; "we may lose the audience".
-- **Naming thread.** Pick one anchor term for the subject on the cover (for example "customer service operations") and use exactly that term on every slide. Introduce the client's own org name for it (for example "Financial Solutions Operations") on one explicit bridge slide that connects the two, and never switch between terms silently. The user found "AI-led customer service" on one slide and "FS operations" on another confusing.
+- **Naming thread.** Pick one anchor term for the subject on the cover (for example "customer service operations") and use exactly that term on every slide. Introduce the client's own org name for it (for example "Card Services Operations") on one explicit bridge slide that connects the two, and never switch between terms silently. The user found "AI-led customer service" on one slide and "CS operations" on another confusing.
 - **Zoom in: industry, then client, then their area.** For a first meeting, never open on the executive's own unit as if we already know each other. Start with our industry point of view, then look at the client through that lens, then the executive's area on the bridge slide. The user prefers "Our POV" to "Our understanding".
 - **State the point of view early, then drill down.** Make the thesis clear in the first few slides, then prove it slide by slide.
 - **Introduced once, reused everywhere.** Themes or dimensions or buckets introduced early must be the same buckets used later. Never add a bucket on slide 4 that slide 1 did not introduce.
@@ -168,33 +168,33 @@ Lessons from building it: explain the concept before the product, then reuse the
 The header elements sit at fixed template positions (`header()` in mkit). Only the title is always there.
 - **Title**: the message of the slide, written for a CXO. One line (about 65 characters at 28pt bold; the user's titles run 63 to 66). Sentence case. Two lines only when the user asks.
 - **Teal accent: use it generously.** Highlight the phrase that carries the message on most titles (for example "...moving customer service **from answering to resolving**"); the user removes what is not wanted. Do not ration it to one or two slides.
-- **Eyebrow: only when it orients the reader.** 1 to 3 words, caps, teal. Keep it for chapter markers the audience needs: OUR POV on point-of-view slides, the theme and code on deep dives ("EQUIP THE FRONT LINE (A1)"), "CLIENT STORIES (1/2)", the client's org name on the bridge slide ("Illustrative example | FINANCIAL SOLUTIONS OPERATIONS"), DEMO, APPENDIX topics. Drop it on slides where it only repeats the title. `header(None, title, ...)` leaves it out.
-- **Section labels and dividers.** Divider titles are in Title Case and can be descriptive: "Our Point of View", "Our Approach – Deep Dive", "How We Deliver", "Why Myridius" (an en dash is fine in a divider). Eyebrows drop "(Option n/3)" and "1/2" once a choice is made. Deep dives in a deck built on shifts or themes use the shift in the eyebrow: "SHIFT A | FROM PROJECTS TO PRODUCTS". Plain consulting words for section labels: "Competition", "What it means for Janney", "Insights", "Proof points", "Transition focus", "Our methodology", "What worked / What it left behind / What stays", "AI + human pods".
+- **Eyebrow: only when it orients the reader.** 1 to 3 words, caps, teal. Keep it for chapter markers the audience needs: OUR POV on point-of-view slides, the theme and code on deep dives ("EQUIP THE FRONT LINE (A1)"), "CLIENT STORIES (1/2)", the client's org name on the bridge slide ("Illustrative example | CARD SERVICES OPERATIONS"), DEMO, APPENDIX topics. Drop it on slides where it only repeats the title. `header(None, title, ...)` leaves it out.
+- **Section labels and dividers.** Divider titles are in Title Case and can be descriptive: "Our Point of View", "Our Approach – Deep Dive", "How We Deliver", "Why Myridius" (an en dash is fine in a divider). Eyebrows drop "(Option n/3)" and "1/2" once a choice is made. Deep dives in a deck built on shifts or themes use the shift in the eyebrow: "SHIFT A | FROM PROJECTS TO PRODUCTS". Plain consulting words for section labels: "Competition", "What it means for <Client>", "Insights", "Proof points", "Transition focus", "Our methodology", "What worked / What it left behind / What stays", "AI + human pods".
 - **Subtitle: only when it adds context the title needs.** One line, for example the scope of a claim or the supporting proof, or the definition of a new term ("An engineering harness is the context, standards, process and controls a team puts around its AI coding agents"). When the title is descriptive, the subtitle carries the message ("When AI writes the code, the method decides the outcome"). Never write a subtitle just to fill the slot. The user deletes subtitles that only explain mechanics the visual already shows (they removed them from the five-modules and archetypes slides), so leave those out.
 
-Titles the user accepted: "Agentic AI is moving customer service from answering to resolving"; "Resolution is decided behind the AI front door"; "Fiserv is already moving on all three shifts"; "Your customer service operations are where the shifts land first"; "Myridius adds the layers that turn AI answers into resolution"; "What we can do for your customer service operations"; "Where to focus first, and how we could start"; "Disputes close on time when AI does the legwork"; "Build the harness once and run every migration after GRATS on it"; "AI-generated code earns trust through guardrails, evals and people"; "Adoption is racing ahead of assurance"; "AI coding agents need an engineering harness to work at scale"; "Every layer of the harness is built into Evoq AEO"; "The Evoq AEO harness runs engineering end to end in five modules"; "The same harness assembles differently for each archetype"; "The club management system would draw on three archetypes".
+Titles the user accepted: "Agentic AI is moving customer service from answering to resolving"; "Resolution is decided behind the AI front door"; "<Client> is already moving on all three shifts"; "Your customer service operations are where the shifts land first"; "Myridius adds the layers that turn AI answers into resolution"; "What we can do for your customer service operations"; "Where to focus first, and how we could start"; "Disputes close on time when AI does the legwork"; "Build the harness once and run every migration after <Programme> on it"; "AI-generated code earns trust through guardrails, evals and people"; "Adoption is racing ahead of assurance"; "AI coding agents need an engineering harness to work at scale"; "Every layer of the harness is built into Evoq AEO"; "The Evoq AEO harness runs engineering end to end in five modules"; "The same harness assembles differently for each archetype"; "The club management system would draw on three archetypes".
 
 When fixing wording elsewhere, leave accepted titles alone: the user reverted "Five modules cover the full engineering lifecycle" and "The same harness adapts its steps to each archetype" to the originals above.
 
-### Title lessons from the Janney GCP RFI (Oct 2026)
+### Title lessons from the wealth management RFI (Oct 2026)
 The user and the reviewing team found that several titles in the delivered deck read as AI-written or generic, and rewrote them before submission. Learn from the pattern, not only the examples:
-- **The client is the subject, and the title says what changes for them.** "Janney's business runs on advisor relationships" became "Janney grows through its advisors, and handoffs cost them time".
-- **A specific, checkable point, with a number or a named mechanism when you have one.** "Evoq, our AI execution system, runs inside Janney's environment" became "Evoq brings 50+ ready accelerators into Janney's own tenant"; "Our approach will drive accelerated business value for Janney" became "Janney tracks growth, pricing and efficiency on one scorecard".
-- **No vague value verbs or self-praise.** Avoid "drive accelerated business value", "transform the way Janney operates", "brings to the table", "align to where the industry is heading", "the right partner for this move". "Why Myridius is the right partner for this move" became "We already run the model Janney is moving to".
-- **A label is not a title.** "Our transition approach" became "Nothing cuts over until Janney's readiness gate is passed". Keep labels for eyebrows and section tags.
-- **Use the client's term, not a coined one.** "Four shifts take Janney to a running product model by 2028" became "Four shifts enable a product delivery model for Janney by 2028".
-- **When the subtitle carries the real point, fold it into the title and drop the subtitle.** "Four shifts to drive value across the product delivery model" with the subtitle "Each shift ties to what Janney has set out to achieve, under one North Star" became "Four shifts, each tied to a Janney priority, lead to one North Star".
+- **The client is the subject, and the title says what changes for them.** "<Client>'s business runs on advisor relationships" became "<Client> grows through its advisors, and handoffs cost them time".
+- **A specific, checkable point, with a number or a named mechanism when you have one.** "Evoq, our AI execution system, runs inside <Client>'s environment" became "Evoq brings 50+ ready accelerators into <Client>'s own tenant"; "Our approach will drive accelerated business value for <Client>" became "<Client> tracks growth, pricing and efficiency on one scorecard".
+- **No vague value verbs or self-praise.** Avoid "drive accelerated business value", "transform the way <Client> operates", "brings to the table", "align to where the industry is heading", "the right partner for this move". "Why Myridius is the right partner for this move" became "We already run the model <Client> is moving to".
+- **A label is not a title.** "Our transition approach" became "Nothing cuts over until <Client>'s readiness gate is passed". Keep labels for eyebrows and section tags.
+- **Use the client's term, not a coined one.** "Four shifts take <Client> to a running product model by 2028" became "Four shifts enable a product delivery model for <Client> by 2028".
+- **When the subtitle carries the real point, fold it into the title and drop the subtitle.** "Four shifts to drive value across the product delivery model" with the subtitle "Each shift ties to what <Client> has set out to achieve, under one North Star" became "Four shifts, each tied to a <Client> priority, lead to one North Star".
 - **No catchy slogans.** "Noun that verb" lines read as AI-written: "Capacity that scales, then runs" became "Persistent delivery capacity" (earlier: "Playbooks that stick" became "Reusable playbooks").
 
 More pairs (delivered, then submitted):
 - "Talent, wealth transfer and AI are reshaping the wealth market" became "Five market forces push wealth firms to organize around products".
-- "Janney's six capability lanes align to where the industry is heading" became "Janney's six lanes match the market shifts and depend on each other".
-- "Product-led model to transform the way Janney operates" became "One team per outcome keeps the expertise and drops the handoffs".
-- "The operating model we see for Janney by 2028" became "Persistent teams run on shared foundations, with Janney in charge".
-- "Our teams work inside Janney's controls from day one" became "Janney's controls apply from day one, to people, data, code and AI".
-- "AI executes at every gate; Janney's teams orchestrate and steer" became "With AI at every gate, each release makes the next one faster".
+- "<Client>'s six capability lanes align to where the industry is heading" became "<Client>'s six lanes match the market shifts and depend on each other".
+- "Product-led model to transform the way <Client> operates" became "One team per outcome keeps the expertise and drops the handoffs".
+- "The operating model we see for <Client> by 2028" became "Persistent teams run on shared foundations, with <Client> in charge".
+- "Our teams work inside <Client>'s controls from day one" became "<Client>'s controls apply from day one, to people, data, code and AI".
+- "AI executes at every gate; <Client>'s teams orchestrate and steer" became "With AI at every gate, each release makes the next one faster".
 - "With AI, people and agents now work in tandem" became "Agents take the routine work, so smaller pods deliver more".
-- "What Myridius brings to the table, beyond capacity" became "Janney can change AI models without changing how teams work".
+- "What Myridius brings to the table, beyond capacity" became "<Client> can change AI models without changing how teams work".
 - "Each business outcome pulls the six lanes into one team" became "Each outcome gets one product team drawing on all six lanes".
 
 Note the shift from the user's own V5 edits (23 Oct), where plainer titles such as "Our transition approach" replaced descriptive ones: the submitted deck went further, to specific claims about the client. Write titles that way, and keep plain consulting wording for labels, eyebrows and dividers.
@@ -220,18 +220,18 @@ Titles the user rejected, and why:
 Write what a consultant would say out loud: a subject, a verb, a concrete point ("The I2D engine picks the components each piece of work needs, so a small fix does not go through every step"). The user's own rewrite of the conventions line shows the tone: "Your coding conventions added at the start of the project combined with the industry best practices". Lead with the client's own standards and describe ours as industry best practices rather than branding everything as Myridius.
 When asked to remove AI language across a deck, change only the sentences with these patterns. Keep accepted titles and keep component and step labels that come from the source material (the user reverted "Blueprint", "Build ×n", "Safety-net tests" and "Ready" after they were renamed). Expect the user to adopt rewrites selectively.
 
-**AI habits the reviewing team removed (Janney GCP RFI, Oct 2026).** These apply to slide text, notes and any prose written alongside the deck (Word responses, executive summaries). Fix them while writing, and look for them again in the validation step:
-- **Slide points turned into prose as a run of short, same-shaped sentences.** "Every client outcome crosses several of these functions, and each handoff adds time. That shapes what the modernization has to deliver. Advisors choose firms partly on the platform… And trusted data and controls let Janney move faster…" Write one or two connected sentences instead: "Every client outcome crosses several functions, and each handoff costs time, so modernization should remove handoffs: advisors get more time with clients, clients get one consistent experience, and Janney moves faster on trusted data and controls." Drop filler links such as "That shapes what…" and sentences that open with "And".
+**AI habits the reviewing team removed (wealth management RFI, Oct 2026).** These apply to slide text, notes and any prose written alongside the deck (Word responses, executive summaries). Fix them while writing, and look for them again in the validation step:
+- **Slide points turned into prose as a run of short, same-shaped sentences.** "Every client outcome crosses several of these functions, and each handoff adds time. That shapes what the modernization has to deliver. Advisors choose firms partly on the platform… And trusted data and controls let <Client> move faster…" Write one or two connected sentences instead: "Every client outcome crosses several functions, and each handoff costs time, so modernization should remove handoffs: advisors get more time with clients, clients get one consistent experience, and <Client> moves faster on trusted data and controls." Drop filler links such as "That shapes what…" and sentences that open with "And".
 - **Endings built on a neat contrast or a saying.** "keep those strengths and close the gaps", "how they are delivered will decide the result", "measured on outcomes rather than headcount", "remove handoffs instead of speeding up each one". End on the fact.
 - **Sentences that pack in the client's lists.** Playing four to six RFI items back in one sentence ("planned, funded, delivered and operated… durable roadmaps, persistent delivery capacity, governed architecture and data standards, and measurable outcomes") reads machine-made. Pick the items that matter for the point, or split the sentence.
-- **Casual words and flourishes.** "anyway" ("Janney is moving off premises anyway"), "well enough", "every day" ("We deliver for regulated financial institutions every day"). Say it plainly: "We have delivered for regulated financial institutions for many years".
+- **Casual words and flourishes.** "anyway" ("<Client> is moving off premises anyway"), "well enough", "every day" ("We deliver for regulated financial institutions every day"). Say it plainly: "We have delivered for regulated financial institutions for many years".
 - **Reassurance with nothing behind it.** "We have seen this model work at the banks we support", "the playbooks behind this section are ones we have used". Give the proof (a client, a number) or cut the line.
-- **Wording that judges the client.** "Because Janney is early in this transition" became "As Janney begins this transition".
-- **Smooth wording that blurs who does what.** State roles plainly: "Janney's business owner, product owner, architects and risk reviewers set priorities and accept the work; our pod leads and engineers deliver it."
+- **Wording that judges the client.** "Because <Client> is early in this transition" became "As <Client> begins this transition".
+- **Smooth wording that blurs who does what.** State roles plainly: "<Client>'s business owner, product owner, architects and risk reviewers set priorities and accept the work; our pod leads and engineers deliver it."
 
 **How the team writes (house style; follow it).**
 - Business and industry vocabulary is fine and expected: "leverage", "utilize", "streamline", "AI-led", "agentic", "AI-native". Follow how the industry talks now: "AI-powered" is dated; "AI-led" and "agentic" are current. Do not swap these words out to sound less like AI; the habits above are what make text read as AI-written.
-- Address the client directly in body text where it reads naturally: "your teams" rather than "Janney's people".
+- Address the client directly in body text where it reads naturally: "your teams" rather than "<Client>'s people".
 - A bullet with a bold lead-in continues with a capital letter after the colon ("**Fewer advisors, more demand:** The industry could be…").
 - Compact over complete. Under a page or slide limit, compress: shorter sentences and note-style lists ("Day-90 milestones: …") are fine.
 - Credentials sections ("Why Myridius", company overview) follow the team's style: direct and proof-led, naming people, memberships and client results. Keep that style; do not rewrite it into neutral prose.
@@ -250,7 +250,7 @@ Style:
 - Low text density. If a slide feels heavy, cut words; never shrink fonts below the floor (section 6).
 - Specific beats generic: "Payouts must match to the cent" beats "ensure accuracy".
 - No arrogance or absolutes ("only we", "guaranteed", "unmatched").
-- Plain labels over invented jargon: "What Fiserv gets", "What it moves", "You bring / You get", "Related:".
+- Plain labels over invented jargon: "What <Client> gets", "What it moves", "You bring / You get", "Related:".
 - Use client-provided facts verbatim; when given a slide or screenshot to polish, do not reinvent its facts or assumptions, only improve wording and layout.
 - Explain jargon the first time, or avoid it (the user asked "what is RA standards?").
 - Prefer neutral, descriptive comparisons to judgement labels. Labels such as "Included / Partly" can read as controversial; describe what each option does or what the client must add.
@@ -266,7 +266,7 @@ Style:
 ## 6. Visual design system
 
 ### Template and canvas
-- Always the Myridius 2026 template (from the "Myridius_Disney_GRATS Migration_Oct2026" pack). 16:9, 13.333 x 7.5 in. White content slides.
+- Always the Myridius 2026 template. 16:9, 13.333 x 7.5 in. White content slides.
 - The template's content layout draws the Myridius logo (bottom left) and the page number (bottom right), plus the copyright line where the layout has one. Never draw your own logo, footer, brand mark or page number, and keep the bottom 0.75 in clear.
 - Cover: beige layout with the large M graphic. Section dividers ("Our Point of View", "How Myridius Can Help", "Our Approach – Deep Dive", "Appendix"; Title Case): dark layout with the teal M. End slide: beige "Learn more at myridius.com".
 
@@ -389,7 +389,7 @@ The user wants explanatory slides to look like product-company brochures (the re
 
 - When the user has modified a slide or the deck, work from their latest file and keep their layout and wording. Change only what was asked. If you cannot access their file, rebuild their version exactly from the screenshot and say so.
 - After each round, diff the user's newest file against the version you delivered: the user often copies only some of your changes into the file they share and edits the rest themselves. Treat what they reverted as a preference, keep what they wrote in their own words, and record the lessons here.
-- Read the user's final file after sign-off and record what they changed (restored views, moved sections, re-added eyebrows, renamed dividers) as lessons here. Example: in the signed-off Fiserv deck the user restored "OUR POV" eyebrows that had been stripped, restored the scatter view on C1 over a new Sankey, and moved the deep dives into an end section.
+- Read the user's final file after sign-off and record what they changed (restored views, moved sections, re-added eyebrows, renamed dividers) as lessons here. Example: in the signed-off fintech client deck the user restored "OUR POV" eyebrows that had been stripped, restored the scatter view on C1 over a new Sankey, and moved the deep dives into an end section.
 - When a change on one slide affects others, tell the user which slides and give the replacement text; do not regenerate those slides unless asked.
 - "Take a judgement call" or "use your judgment" means decide, do it, and explain the decision in one or two lines.
 - When unsure of visual direction, offer two or three options of the same slide.
@@ -402,7 +402,7 @@ The user wants explanatory slides to look like product-company brochures (the re
 - When the user edits a slide to show a preference (for example duplicating a slide and resizing its icons), read their edit from the file (sizes, stroke widths, colours), apply it deck-wide and record it in this skill. Example: the user merged one list's bullets into a single text box by hand to show they want lists editable as one block; the kit now does that for every list.
 - Do not invent missing case-study facts (outcomes, situations). Write only what the material supports and flag the gaps; the user confirmed this is right.
 - From option sets the user picks the simplest layout to read; drop the rest. Background explanations go in the reply, not in speaker notes, unless the user asks for notes (the user deleted the CAPEX/OPEX explainer and case-study source notes).
-- When teammates review a deck or document (for example Tushar, Vinayak and Ayushi on the Janney RFI), learn their voice and style edits and adopt them as above, but still correct grammar, spelling and consistency errors their edits introduce, and tell the user which ones.
+- When teammates review a deck or document (for example the proposal team on the wealth management RFI), learn their voice and style edits and adopt them as above, but still correct grammar, spelling and consistency errors their edits introduce, and tell the user which ones.
 - When the user asks you to remember a preference, do not edit this shared copy: apply it for the rest of the session and suggest they send it to the skill's owner (Abhishek Sharma) so it can be added for everyone.
 
 ---
@@ -422,7 +422,7 @@ Kit folder: the kit ships with this plugin. Its root is the plugin folder two le
 - `tools/insert_slides.py`, `tools/lint_text.py`, `tools/render_qa.py`, `tools/icons.py`, `tools/fonts.conf`.
 - `examples/example_deck.py` (options, comparison grid, governed path with `band_items`, client stories caselet), `examples/patterns_demo.py` (scatter to hub to card with animation and linked sources, UI window with metric list, flow ribbons) and `examples/style_catalogue.py` (the twelve catalogue styles, built from the building blocks).
 - "Claude outputs/Myridius_Visual_Style_Catalogue_v1.pptx": the rendered catalogue, with an index that links to each style.
-- Reference decks (kept by the skill's owner and not bundled with this plugin; use them only if the user has them, otherwise use the style catalogue above as the reference): "Myridius_Disney_GRATS Migration_Oct2026.pptx" (proposal) and "Agent Assurance_June2026.pptx" (offering). Render and look at them when starting a new deck type. The signed-off Fiserv deck ("Myridius_Fiserv_FS_Operations_v3_updated.pptx", in the Fiserv project folder) is the reference for client discussion decks, the services anchor and brochure visuals.
+- Reference decks (kept by the skill's owner and not bundled with this plugin; use them only if the user has them, otherwise use the style catalogue above as the reference): a travel client's migration proposal (proposal) and "Agent Assurance_June2026.pptx" (offering). Render and look at them when starting a new deck type. The signed-off fintech client discussion deck is the reference for client discussion decks, the services anchor and brochure visuals.
 
 ### Pipeline
 Work from your scratch copy of the kit (it needs Chromium, node and LibreOffice), then:
